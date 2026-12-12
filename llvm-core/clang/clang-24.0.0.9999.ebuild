@@ -103,7 +103,7 @@ check_distribution_components() {
 					clang|clangd|clang-*)
 						;;
 					# static libraries
-					clang*|findAllSymbols|CIR*)
+					clang*|findAllSymbols|CIR*|MLIR*)
 						continue
 						;;
 					# conditional to USE=doc
