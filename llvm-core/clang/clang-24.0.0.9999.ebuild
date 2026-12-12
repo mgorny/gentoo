@@ -42,7 +42,7 @@ PDEPEND="
 "
 
 LLVM_COMPONENTS=( clang clang-tools-extra cmake mlir/utils/pygments utils/docs )
-LLVM_TEST_COMPONENTS=( llvm/utils )
+LLVM_TEST_COMPONENTS=( llvm/utils mlir/test )
 LLVM_MANPAGES=1
 LLVM_USE_TARGETS=llvm+eq
 llvm.org_set_globals
