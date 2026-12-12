@@ -16,7 +16,7 @@ HOMEPAGE="https://llvm.org/"
 
 LICENSE="Apache-2.0-with-LLVM-exceptions UoI-NCSA MIT"
 SLOT="${LLVM_MAJOR}/${LLVM_SOABI}"
-IUSE="+debug doc +extra ieee-long-double +pie +static-analyzer test xml"
+IUSE="clangir +debug doc +extra ieee-long-double +pie +static-analyzer test xml"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 RESTRICT="!test? ( test )"
 
@@ -103,7 +103,7 @@ check_distribution_components() {
 					clang|clangd|clang-*)
 						;;
 					# static libraries
-					clang*|findAllSymbols)
+					clang*|findAllSymbols|CIR*)
 						continue
 						;;
 					# conditional to USE=doc
@@ -211,6 +211,14 @@ get_distribution_components() {
 			# needed for cross-compiling Clang
 			clang-tblgen
 		)
+
+		if use clangir; then
+			out+=(
+				cir-offload-merge
+				cir-opt
+				cir-translate
+			)
+		fi
 
 		if use extra; then
 			out+=(
